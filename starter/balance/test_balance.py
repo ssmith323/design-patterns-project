@@ -17,6 +17,12 @@ class TestBalance(unittest.TestCase):
         balance2 = Balance.get_instance()
         self.assertIs(balance1, balance2)
 
+    def test_direct_construction_returns_singleton(self):
+        self.balance.add_income(100)
+
+        self.assertIs(Balance(), self.balance)
+        self.assertEqual(Balance().get_balance(), 100)
+
     def test_add_income(self):
         self.balance.add_income(100)
         self.assertEqual(self.balance.get_balance(), 100)
@@ -47,6 +53,12 @@ class TestBalance(unittest.TestCase):
         self.balance.add_expense(50)
         self.balance.reset()
         self.assertEqual(self.balance.get_balance(), 0.0)
+
+    def test_summary(self):
+        self.balance.add_income(100)
+        self.balance.add_expense(25)
+
+        self.assertEqual(self.balance.summary(), "Current balance: $75.00")
 
 if __name__ == "__main__":
     unittest.main()
