@@ -2,6 +2,7 @@
 
 from transaction.transaction_category import TransactionCategory
 from transaction.transaction import Transaction
+from transaction.transaction_strategy import TransactionProcessor
 
 class Balance:
     """Singleton to track the balance."""
@@ -18,6 +19,7 @@ class Balance:
         if not hasattr(self, "_balance"):
             self._balance = 0.0
             self._observers = []
+            self._transaction_processor = TransactionProcessor()
 
     @classmethod
     def get_instance(cls):
@@ -62,13 +64,16 @@ class Balance:
         Args:
             transaction (Transaction): The transaction to apply.
         """
-        if transaction.category == TransactionCategory.INCOME:
-            self._balance += transaction.amount
-        elif transaction.category == TransactionCategory.EXPENSE:
-            self._balance -= transaction.amount
-        else:
-            raise ValueError(f"Unsupported transaction category: {transaction.category}")
+        try:
+            balance_change = self._transaction_processor.process(transaction)
+        except ValueError:
+            raise
+        self._balance += balance_change
         self._notify_observers(transaction)
+
+    def set_transaction_strategy(self, category, strategy):
+        """Set the Strategy used to calculate a category's balance change."""
+        self._transaction_processor.set_strategy(category, strategy)
 
     def get_balance(self):
         """Get the current net balance."""

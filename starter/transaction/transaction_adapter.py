@@ -9,4 +9,15 @@ class TransactionAdapter:
 
     def to_transaction(self):
         """Convert an external transaction to a standard Transaction."""
-        pass
+        category_name = str(getattr(self.external_transaction, "typ", "")).lower()
+        categories = {
+            "income": TransactionCategory.INCOME,
+            "expense": TransactionCategory.EXPENSE,
+        }
+
+        if category_name not in categories:
+            raise ValueError(
+                f"Unsupported external transaction type: {category_name or 'missing'}"
+            )
+
+        return Transaction(self.external_transaction.amount, categories[category_name])

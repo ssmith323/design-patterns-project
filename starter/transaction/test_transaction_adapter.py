@@ -12,5 +12,19 @@ class TestTransactionAdapter(unittest.TestCase):
         txn = adapter.to_transaction()
         self.assertEqual(txn, Transaction(500, TransactionCategory.INCOME))
 
+    def test_adapter_rejects_unknown_external_type(self):
+        external = ExternalFreelanceIncome(100, "INV-1", "Project")
+        external.typ = "refund"
+
+        with self.assertRaises(ValueError):
+            TransactionAdapter(external).to_transaction()
+
+    def test_adapter_rejects_missing_external_type(self):
+        external = ExternalFreelanceIncome(100, "INV-1", "Project")
+        del external.typ
+
+        with self.assertRaises(ValueError):
+            TransactionAdapter(external).to_transaction()
+
 if __name__ == "__main__":
     unittest.main()

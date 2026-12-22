@@ -66,3 +66,13 @@ python -m unittest balance/test_balance_observer.py
 ## License
 
 [License](LICENSE.txt)
+
+## Implementation Reflection
+
+The project uses **Singleton** for the shared `Balance`, **Adapter** to convert
+external income records into internal `Transaction` objects, and **Observer** so
+balance changes can update output and alert subscribers independently. For the
+additional pattern, it uses **Strategy**: `TransactionProcessor` chooses an
+amount-calculation strategy for income or expense transactions. The default
+strategies preserve normal balance behavior, while a caller can replace a
+category strategy for use cases such as fees or discounts.

@@ -10,10 +10,14 @@ from transaction.external_income_transaction import ExternalFreelanceIncome
 
 def main():
     print("Adding transactions...")
-   
-    # TODO: Create balance and add observers
 
-    # Create standard transactions
+    balance = Balance.get_instance()
+    balance.reset()
+    print_observer = PrintObserver()
+    low_balance_observer = LowBalanceAlertObserver(threshold=100)
+    balance.register_observer(print_observer)
+    balance.register_observer(low_balance_observer)
+
     transactions = [
         Transaction(100, TransactionCategory.INCOME),
         Transaction(50, TransactionCategory.EXPENSE),
@@ -21,14 +25,17 @@ def main():
         Transaction(75, TransactionCategory.EXPENSE),
     ]
 
-    # Create an external income transaction (via Adapter pattern)
     freelance_income = ExternalFreelanceIncome(1200, "INV-98765", "Mobile App Project")
     adapter = TransactionAdapter(freelance_income)
     adapted_transaction = adapter.to_transaction()
 
     all_transactions = transactions + [adapted_transaction]
 
-    # TODO: Apply all transactions to balance
+    for transaction in all_transactions:
+        balance.apply_transaction(transaction)
+
+    print(balance.summary())
+    print(f"Low balance alert active: {low_balance_observer.alert_triggered}")
 
 if __name__ == "__main__":
     main()
