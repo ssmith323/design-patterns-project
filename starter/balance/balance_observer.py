@@ -26,4 +26,11 @@ class LowBalanceAlertObserver(IBalanceObserver):
 
     def update(self, balance, transaction):
         """Alert if balance drops below threshold."""
-        self.alert_triggered = balance.get_balance() < self.threshold
+        is_low = balance.get_balance() < self.threshold
+        if is_low and not self.alert_triggered:
+            print(
+                f"WARNING: Low balance! Current balance is "
+                f"${balance.get_balance():.2f}; threshold is "
+                f"${self.threshold:.2f}."
+            )
+        self.alert_triggered = is_low

@@ -25,7 +25,8 @@ def main():
         Transaction(75, TransactionCategory.EXPENSE),
     ]
 
-    freelance_income = ExternalFreelanceIncome(1200, "INV-98765", "Mobile App Project")
+    freelance_income = ExternalFreelanceIncome(
+        1200, "INV-98765", "Mobile App Project")
     adapter = TransactionAdapter(freelance_income)
     adapted_transaction = adapter.to_transaction()
 
@@ -36,6 +37,7 @@ def main():
 
     print(balance.summary())
     print(f"Low balance alert active: {low_balance_observer.alert_triggered}")
+
 
 if __name__ == "__main__":
     main()

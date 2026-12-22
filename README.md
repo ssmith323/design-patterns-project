@@ -76,3 +76,21 @@ additional pattern, it uses **Strategy**: `TransactionProcessor` chooses an
 amount-calculation strategy for income or expense transactions. The default
 strategies preserve normal balance behavior, while a caller can replace a
 category strategy for use cases such as fees or discounts.
+
+### Pattern trade-offs
+
+- **Singleton:** It guarantees one shared balance and makes demo setup simple,
+  but global mutable state can complicate tests and multiple independent
+  accounts. The tests reset the shared balance, but a larger application could
+  use dependency injection instead.
+- **Adapter:** It isolates external transaction formats from the application's
+  `Transaction` model. The trade-off is an extra conversion layer and mapping
+  rules that need maintenance when external providers change.
+- **Observer:** Subscribers are loosely coupled and can independently handle
+  output or alerts. The trade-off is less direct control over notification
+  order and lifecycle; the balance unregisters invalid subscribers and
+  tests clean up registered observers.
+- **Strategy:** It makes signed balance calculations replaceable and avoids
+  category branches in balance updates. The trade-off is additional classes
+  and indirection, which are only worthwhile if category behavior is likely
+  to vary or expand.

@@ -3,6 +3,7 @@ from balance.balance import Balance
 from transaction.transaction import Transaction
 from transaction.transaction_category import TransactionCategory
 
+
 class TestBalance(unittest.TestCase):
 
     def setUp(self):
@@ -59,6 +60,7 @@ class TestBalance(unittest.TestCase):
         self.balance.add_expense(25)
 
         self.assertEqual(self.balance.summary(), "Current balance: $75.00")
+
 
 if __name__ == "__main__":
     unittest.main()

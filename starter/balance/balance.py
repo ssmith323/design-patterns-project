@@ -4,6 +4,7 @@ from transaction.transaction_category import TransactionCategory
 from transaction.transaction import Transaction
 from transaction.transaction_strategy import TransactionProcessor
 
+
 class Balance:
     """Singleton to track the balance."""
 
@@ -15,7 +16,7 @@ class Balance:
         return cls._instance
 
     def __init__(self):
-        """Initialize the balance once, even when the singleton is requested again."""
+        """Initialize the balance once for each singleton instance."""
         if not hasattr(self, "_balance"):
             self._balance = 0.0
             self._observers = []
@@ -36,7 +37,10 @@ class Balance:
 
     def add_expense(self, amount):
         """Subtract expense from the balance."""
-        self.apply_transaction(Transaction(amount, TransactionCategory.EXPENSE))
+        self.apply_transaction(
+            Transaction(
+                amount,
+                TransactionCategory.EXPENSE))
 
     def register_observer(self, observer):
         """Subscribe an observer to balance changes."""

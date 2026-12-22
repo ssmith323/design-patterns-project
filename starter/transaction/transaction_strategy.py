@@ -30,10 +30,13 @@ class TransactionProcessor:
         }
 
     def set_strategy(self, category, strategy):
-        if category not in (TransactionCategory.INCOME, TransactionCategory.EXPENSE):
+        if category not in (
+                TransactionCategory.INCOME,
+                TransactionCategory.EXPENSE):
             raise ValueError(f"Unsupported transaction category: {category}")
         if not isinstance(strategy, TransactionAmountStrategy):
-            raise TypeError("Strategy must implement TransactionAmountStrategy.")
+            raise TypeError(
+                "Strategy must implement TransactionAmountStrategy.")
         self._strategies[category] = strategy
 
     def process(self, transaction):
